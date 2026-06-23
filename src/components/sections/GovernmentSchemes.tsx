@@ -21,7 +21,7 @@ export async function GovernmentSchemes() {
                 <Icon className="text-accent" size={32} aria-hidden="true" />
                 <h3 className="mt-5 text-xl font-bold">{locale === 'ta' ? scheme.nameTa : scheme.nameEn}</h3>
                 <p className="mt-3 leading-7 text-white/75">{locale === 'ta' ? scheme.descTa : scheme.descEn}</p>
-                <a href={scheme.link} className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-accent" target="_blank" rel="noreferrer">
+                <a href={scheme.link} className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-accent" target="_blank" rel="noopener noreferrer">
                   {common('external')} <ExternalLink size={18} />
                 </a>
               </article>

@@ -44,52 +44,52 @@ export const ministerData = {
   ],
   schemes: [
     {
-      icon: 'HeartHandshake',
+      icon: 'Shield',
       nameEn: 'Chief Minister Comprehensive Health Insurance Scheme',
-      nameTa: 'Chief Minister Comprehensive Health Insurance Scheme',
-      descEn: 'Health insurance support for eligible families through approved hospitals and government channels.',
-      descTa: 'Health insurance support for eligible families through approved hospitals and government channels.',
+      nameTa: 'முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்',
+      descEn: 'Health insurance support for eligible families through approved hospitals and government healthcare programs.',
+      descTa: 'அங்கீகரிக்கப்பட்ட மருத்துவமனைகள் மற்றும் அரசு சுகாதாரத் திட்டங்கள் மூலம் தகுதியுள்ள குடும்பங்களுக்கான மருத்துவக் காப்பீட்டு ஆதரவு.',
       link: 'https://www.cmchistn.com/'
     },
     {
+      icon: 'Building2',
+      nameEn: 'Tamil Nadu Medical Services Corporation (TNMSC)',
+      nameTa: 'தமிழ்நாடு மருத்துவ சேவைகள் கழகம் (TNMSC)',
+      descEn: 'Official portal for procurement, medicine availability, tenders, medical supplies, and healthcare infrastructure services.',
+      descTa: 'கொள்முதல், மருந்து இருப்பு, டெண்டர்கள், மருத்துவ விநியோகம் மற்றும் சுகாதார உள்கட்டமைப்பு சேவைகளுக்கான அதிகாரப்பூர்வ போர்டல்.',
+      link: 'https://www.tnmsc.tn.gov.in/'
+    },
+    {
+      icon: 'HeartPulse',
+      nameEn: 'Tamil Nadu Health & Family Welfare Department',
+      nameTa: 'தமிழ்நாடு மக்கள் நல்வாழ்வு மற்றும் குடும்ப நலத்துறை',
+      descEn: 'Official Department of Health and Family Welfare portal providing public health information, healthcare programs, and citizen services.',
+      descTa: 'பொது சுகாதாரத் தகவல்கள், சுகாதாரத் திட்டங்கள், மருத்துவமனைகள் மற்றும் குடிமக்கள் சேவைகளை வழங்கும் மக்கள் நல்வாழ்வு மற்றும் குடும்ப நலத்துறையின் அதிகாரப்பூர்வ போர்டல்.',
+      link: 'https://tnhealth.tn.gov.in/'
+    },
+    {
+      icon: 'Heart',
+      nameEn: 'National Health Mission Tamil Nadu (NHM-TN)',
+      nameTa: 'தேசிய சுகாதார இயக்கம் - தமிழ்நாடு',
+      descEn: 'Official portal dedicated to improving health indicators, disease prevention, vaccination drives, and healthcare outreach.',
+      descTa: 'முக்கியமான சுகாதார குறிகாட்டிகள், நோய் தடுப்பு, தடுப்பூசி முகாம்கள் மற்றும் மருத்துவ சேவை விரிவாக்கங்களுக்கான அதிகாரப்பூர்வ போர்டல்.',
+      link: 'https://nhm.tn.gov.in/'
+    },
+    {
       icon: 'GraduationCap',
-      nameEn: 'Pudhumai Penn Scheme',
-      nameTa: 'Pudhumai Penn Scheme',
-      descEn: 'Education support for girl students continuing higher education in Tamil Nadu.',
-      descTa: 'Education support for girl students continuing higher education in Tamil Nadu.',
-      link: 'https://www.tn.gov.in/'
+      nameEn: 'Medical Selection Committee Portal',
+      nameTa: 'மருத்துவத் தேர்வு நிலைக்குழு போர்டல்',
+      descEn: 'Official portal for admissions, counseling, and seat allotment for undergraduate and postgraduate medical/paramedical courses.',
+      descTa: 'அரசு மற்றும் தனியார் மருத்துவக் கல்லூரிகளில் இளங்கலை, முதுகலை மற்றும் டிப்ளமோ மருத்துவப் படிப்புகளுக்கான சேர்க்கை மற்றும் கலந்தாய்வு போர்டல்.',
+      link: 'https://tnmedicalselection.net/'
     },
     {
-      icon: 'Home',
-      nameEn: 'Kalaignar Magalir Urimai Thogai',
-      nameTa: 'Kalaignar Magalir Urimai Thogai',
-      descEn: 'Monthly rights assistance for eligible women heads of households.',
-      descTa: 'Monthly rights assistance for eligible women heads of households.',
-      link: 'https://www.tn.gov.in/'
-    },
-    {
-      icon: 'Wheat',
-      nameEn: 'Farmer Welfare Assistance',
-      nameTa: 'Farmer Welfare Assistance',
-      descEn: 'Access points for agriculture support, crop assistance, and local welfare facilitation.',
-      descTa: 'Access points for agriculture support, crop assistance, and local welfare facilitation.',
-      link: 'https://www.tn.gov.in/'
-    },
-    {
-      icon: 'Bus',
-      nameEn: 'Public Mobility Support',
-      nameTa: 'Public Mobility Support',
-      descEn: 'Information support for transport benefits, student mobility, and public access services.',
-      descTa: 'Information support for transport benefits, student mobility, and public access services.',
-      link: 'https://www.tn.gov.in/'
-    },
-    {
-      icon: 'BriefcaseBusiness',
-      nameEn: 'Youth Employment and Skill Camps',
-      nameTa: 'Youth Employment and Skill Camps',
-      descEn: 'Guidance for skill programs, employment camps, and constituency-level youth support.',
-      descTa: 'Guidance for skill programs, employment camps, and constituency-level youth support.',
-      link: 'https://www.tn.gov.in/'
+      icon: 'Hospital',
+      nameEn: 'Tamil Nadu Health Systems Project (TNHSP)',
+      nameTa: 'தமிழ்நாடு சுகாதார அமைப்புத் திட்டம் (TNHSP)',
+      descEn: 'Official health reform initiative focused on strengthening secondary healthcare, infrastructure, and delivery systems.',
+      descTa: 'மாநிலம் முழுவதும் இரண்டாம் நிலை சுகாதார உள்கட்டமைப்பு மற்றும் மருத்துவ சேவைகளை வலுப்படுத்துவதில் கவனம் செலுத்தும் அதிகாரப்பூர்வ சுகாதாரத் திட்டம்.',
+      link: 'https://www.tnhsp.org/'
     }
   ],
   appointmentPageUrl: '/appointment'
