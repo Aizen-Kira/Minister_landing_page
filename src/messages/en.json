@@ -1,0 +1,56 @@
+{
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "achievements": "Achievements",
+    "schemes": "Schemes",
+    "news": "News",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "book": "Book Appointment",
+    "menu": "Open menu",
+    "close": "Close menu"
+  },
+  "Hero": {
+    "bio": "Committed public service rooted in accountability, accessibility, and inclusive development for every family in the constituency.",
+    "learn": "Learn More",
+    "scroll": "Scroll to content"
+  },
+  "About": {
+    "tag": "About the Minister",
+    "bio1": "[Replace with minister biography - 150 words]",
+    "bio2": "This space is reserved for the minister's public service journey, major priorities, and constituency commitments.",
+    "education": "Education and public leadership",
+    "role": "Party and portfolio responsibilities",
+    "constituency": "Constituency development focus",
+    "read": "Read Full Biography"
+  },
+  "Sections": {
+    "achievementsTag": "Public Service",
+    "achievements": "Key Achievements",
+    "schemesTag": "Citizen Support",
+    "schemes": "Government Schemes",
+    "newsTag": "Latest Updates",
+    "news": "News and Announcements",
+    "galleryTag": "In Pictures",
+    "gallery": "Photo Gallery"
+  },
+  "CTA": {
+    "title": "Schedule a Meeting",
+    "subtitle": "Appointment with the Minister's Office",
+    "body": "Citizens, community groups, and public representatives can request a meeting through the official appointment portal.",
+    "button": "Book Appointment"
+  },
+  "Footer": {
+    "tagline": "Public service, transparent communication, and inclusive development for Tamil Nadu.",
+    "quick": "Quick Links",
+    "contact": "Contact",
+    "powered": "Powered by [Office name]"
+  },
+  "Common": {
+    "readMore": "Read more",
+    "external": "Open scheme",
+    "previous": "Previous image",
+    "next": "Next image"
+  }
+}

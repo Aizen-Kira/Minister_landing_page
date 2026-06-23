@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1B3A6B;
+  --color-primary-light: #2756A8;
+  --color-primary-dark: #122849;
+  --color-accent: #D4A017;
+  --color-accent-light: #E8B830;
+  --color-accent-dark: #A87C10;
+  --color-surface: #F5F5F0;
+  --color-surface-card: #FFFFFF;
+  --color-surface-dark: #0F1E35;
+  --color-muted: #6B7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #F5F5F0;
+  color: #122849;
+  font-family: Lato, "Noto Sans Tamil", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+@keyframes ken-burns {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
