@@ -15,7 +15,7 @@ export async function Achievements() {
           {ministerData.achievements.map((item) => {
             const Icon = (Icons[item.icon as keyof typeof Icons] || Icons.Award) as Icons.LucideIcon;
             return (
-              <article key={item.titleEn} className="rounded-md border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-l-4 hover:border-l-accent hover:shadow-minister">
+              <article key={item.titleEn} className="rounded-md border border-l-4 border-neutral-200 border-l-transparent bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-l-primary hover:shadow-minister">
                 <div className="flex gap-4">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-primary text-white"><Icon size={24} /></span>
                   <div>

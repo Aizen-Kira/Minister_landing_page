@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(PA)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model Appointment {
+  id                  String     @id @default(cuid())
+  appointmentId       String     @unique
+  name                String
+  mobile              String
+  email               String
+  requestedDate       DateTime
+  preferredTime       String
+  vehicleNumber       String?
+  visitorCount        Int
+  purpose             String
+  organization        String?
+  status              String     @default("Pending")
+  approvedDate        DateTime?
+  approvedTime        String?
+  specialInstructions String?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  auditLogs           AuditLog[]
+
+  @@index([appointmentId])
+  @@index([status])
+  @@index([requestedDate])
+  @@index([mobile])
+  @@index([email])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id            String      @id @default(cuid())
+  appointmentId String
+  userId        String?
+  action        String
+  metadata      Json?
+  createdAt     DateTime    @default(now())
+  appointment   Appointment @relation(fields: [appointmentId], references: [appointmentId], onDelete: Cascade)
+  user          User?       @relation(fields: [userId], references: [id])
+
+  @@index([appointmentId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  resetAt   DateTime
+}
+
+enum Role {
+  Admin
+  PA
+}
+

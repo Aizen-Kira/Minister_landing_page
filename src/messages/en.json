@@ -3,37 +3,30 @@
     "home": "Home",
     "about": "About",
     "achievements": "Achievements",
-    "schemes": "Schemes",
-    "news": "News",
-    "gallery": "Gallery",
-    "contact": "Contact",
+    "schemes": "Services",
     "book": "Book Appointment",
     "menu": "Open menu",
     "close": "Close menu"
   },
   "Hero": {
-    "bio": "Committed public service rooted in accountability, accessibility, and inclusive development for every family in the constituency.",
+    "bio": "A people-first public platform for accessible appointments, constituency updates, welfare information, and transparent communication under the TVK banner.",
     "learn": "Learn More",
     "scroll": "Scroll to content"
   },
   "About": {
     "tag": "About the Minister",
-    "bio1": "[Replace with minister biography - 150 words]",
-    "bio2": "This space is reserved for the minister's public service journey, major priorities, and constituency commitments.",
-    "education": "Education and public leadership",
-    "role": "Party and portfolio responsibilities",
-    "constituency": "Constituency development focus",
+    "bio1": "This website is designed as the official public appointment layer for the minister's office, connecting citizens with constituency service information, welfare guidance, and appointment pathways.",
+    "bio2": "The visual identity follows a TVK-inspired crimson and gold system, with clear bilingual content and a professional structure suitable for public launch once final office-approved details are supplied.",
+    "education": "Youth, education, and public leadership",
+    "role": "Tamilaga Vettri Kazhagam public work",
+    "constituency": "Constituency service and access",
     "read": "Read Full Biography"
   },
   "Sections": {
     "achievementsTag": "Public Service",
     "achievements": "Key Achievements",
     "schemesTag": "Citizen Support",
-    "schemes": "Government Schemes",
-    "newsTag": "Latest Updates",
-    "news": "News and Announcements",
-    "galleryTag": "In Pictures",
-    "gallery": "Photo Gallery"
+    "schemes": "Government / Public Service Information"
   },
   "CTA": {
     "title": "Schedule a Meeting",
@@ -42,15 +35,12 @@
     "button": "Book Appointment"
   },
   "Footer": {
-    "tagline": "Public service, transparent communication, and inclusive development for Tamil Nadu.",
+    "tagline": "TVK-inspired public service, transparent communication, and inclusive constituency development.",
     "quick": "Quick Links",
-    "contact": "Contact",
     "powered": "Powered by [Office name]"
   },
   "Common": {
     "readMore": "Read more",
-    "external": "Open scheme",
-    "previous": "Previous image",
-    "next": "Next image"
+    "external": "Open service"
   }
 }

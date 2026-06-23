@@ -1,16 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1B3A6B;
-  --color-primary-light: #2756A8;
-  --color-primary-dark: #122849;
-  --color-accent: #D4A017;
-  --color-accent-light: #E8B830;
-  --color-accent-dark: #A87C10;
-  --color-surface: #F5F5F0;
+  --color-primary: #A00000;
+  --color-primary-light: #C41010;
+  --color-primary-dark: #7A0000;
+  --color-primary-deeper: #3D0000;
+  --color-accent: #F5C518;
+  --color-accent-light: #FFD54F;
+  --color-accent-dark: #C9A000;
+  --color-surface: #F8F4F0;
   --color-surface-card: #FFFFFF;
-  --color-surface-dark: #0F1E35;
-  --color-muted: #6B7280;
+  --color-surface-dark: #111111;
+  --color-neutral-900: #0A0A0A;
+  --color-neutral-800: #1A1A1A;
+  --color-neutral-700: #2A2A2A;
+  --color-neutral-100: #F5F5F5;
+  --color-muted: #6B6B6B;
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
+  --font-sans: Inter, "Noto Sans Tamil", Arial, sans-serif;
+  --font-tamil: "Noto Sans Tamil", Inter, Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --shadow-minister: 0 24px 60px rgba(160, 0, 0, 0.18);
 }
 
 * {
@@ -23,9 +34,9 @@ html {
 
 body {
   margin: 0;
-  background: #F5F5F0;
-  color: #122849;
-  font-family: Lato, "Noto Sans Tamil", Arial, sans-serif;
+  background: #F8F4F0;
+  color: #0A0A0A;
+  font-family: Inter, "Noto Sans Tamil", Arial, sans-serif;
   overflow-x: hidden;
 }
 
@@ -37,6 +48,16 @@ button {
 @keyframes ken-burns {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.05); }
+}
+
+@keyframes stat-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

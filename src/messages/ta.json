@@ -1,56 +1,46 @@
 {
   "Nav": {
-    "home": "முகப்பு",
-    "about": "அறிமுகம்",
-    "achievements": "சாதனைகள்",
-    "schemes": "திட்டங்கள்",
-    "news": "செய்திகள்",
-    "gallery": "புகைப்படங்கள்",
-    "contact": "தொடர்பு",
-    "book": "நேரம் பதிவு",
-    "menu": "மெனுவை திற",
-    "close": "மெனுவை மூடு"
+    "home": "Home",
+    "about": "About",
+    "achievements": "Achievements",
+    "schemes": "Services",
+    "book": "Book Appointment",
+    "menu": "Open menu",
+    "close": "Close menu"
   },
   "Hero": {
-    "bio": "பொறுப்புணர்வு, அணுகல்தன்மை மற்றும் அனைவரையும் உள்ளடக்கிய வளர்ச்சியை மையமாகக் கொண்ட மக்கள் சேவை.",
-    "learn": "மேலும் அறிக",
-    "scroll": "உள்ளடக்கத்துக்கு செல்ல"
+    "bio": "A people-first public platform for accessible appointments, constituency updates, welfare information, and transparent communication under the TVK banner.",
+    "learn": "Learn More",
+    "scroll": "Scroll to content"
   },
   "About": {
-    "tag": "அமைச்சர் பற்றி",
-    "bio1": "[அமைச்சர் வாழ்க்கை வரலாறு - 150 சொற்கள் மாற்றவும்]",
-    "bio2": "அமைச்சரின் மக்கள் சேவை பயணம், முக்கிய முன்னுரிமைகள் மற்றும் தொகுதி உறுதிமொழிகளுக்கான இடம் இது.",
-    "education": "கல்வி மற்றும் பொது தலைமை",
-    "role": "கட்சி மற்றும் துறை பொறுப்புகள்",
-    "constituency": "தொகுதி வளர்ச்சி கவனம்",
-    "read": "முழு வாழ்க்கை வரலாறு"
+    "tag": "About the Minister",
+    "bio1": "This website is designed as the official public communication layer for the minister's office, connecting citizens with constituency updates, welfare scheme information, office service channels, and appointment pathways.",
+    "bio2": "The visual identity follows a TVK-inspired crimson and gold system, with clear content and a professional structure suitable for public launch once final office-approved details are supplied.",
+    "education": "Youth, education, and public leadership",
+    "role": "Tamilaga Vettri Kazhagam public work",
+    "constituency": "Constituency service and access",
+    "read": "Read Full Biography"
   },
   "Sections": {
-    "achievementsTag": "மக்கள் சேவை",
-    "achievements": "முக்கிய சாதனைகள்",
-    "schemesTag": "குடிமக்கள் ஆதரவு",
-    "schemes": "அரசுத் திட்டங்கள்",
-    "newsTag": "புதிய தகவல்கள்",
-    "news": "செய்திகள் மற்றும் அறிவிப்புகள்",
-    "galleryTag": "புகைப்படங்களில்",
-    "gallery": "புகைப்பட தொகுப்பு"
+    "achievementsTag": "Public Service",
+    "achievements": "Key Achievements",
+    "schemesTag": "Citizen Support",
+    "schemes": "Government / Public Service Information"
   },
   "CTA": {
-    "title": "சந்திப்பை திட்டமிடுங்கள்",
-    "subtitle": "அமைச்சர் அலுவலகத்துடன் நேரம்",
-    "body": "குடிமக்கள், சமூக அமைப்புகள் மற்றும் பொதுப் பிரதிநிதிகள் அதிகாரப்பூர்வ நேரப் பதிவு தளத்தின் மூலம் சந்திப்பு கோரலாம்.",
-    "button": "நேரம் பதிவு"
+    "title": "Schedule a Meeting",
+    "subtitle": "Appointment with the Minister's Office",
+    "body": "Citizens, community groups, and public representatives can request a meeting through the official appointment portal.",
+    "button": "Book Appointment"
   },
   "Footer": {
-    "tagline": "தமிழ்நாட்டிற்கான மக்கள் சேவை, வெளிப்படையான தகவல்தொடர்பு மற்றும் அனைவரையும் உள்ளடக்கிய வளர்ச்சி.",
-    "quick": "விரைவு இணைப்புகள்",
-    "contact": "தொடர்பு",
-    "powered": "[அலுவலக பெயர்] மூலம் இயக்கப்படுகிறது"
+    "tagline": "TVK-inspired public service, transparent communication, and inclusive constituency development.",
+    "quick": "Quick Links",
+    "powered": "Powered by [Office name]"
   },
   "Common": {
-    "readMore": "மேலும் படிக்க",
-    "external": "திட்டத்தை திற",
-    "previous": "முந்தைய படம்",
-    "next": "அடுத்த படம்"
+    "readMore": "Read more",
+    "external": "Open service"
   }
 }

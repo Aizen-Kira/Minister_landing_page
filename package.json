@@ -6,27 +6,41 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "prisma db seed"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "latest",
-    "class-variance-authority": "latest",
-    "clsx": "latest",
-    "framer-motion": "latest",
-    "lucide-react": "latest",
-    "next": "latest",
-    "next-intl": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "tailwind-merge": "latest",
-    "tailwindcss": "latest"
+    "@prisma/client": "^6.19.0",
+    "@react-pdf/renderer": "^4.5.1",
+    "@tailwindcss/postcss": "4.3.1",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "framer-motion": "12.40.0",
+    "lucide-react": "1.21.0",
+    "next": "16.2.9",
+    "next-auth": "4.24.14",
+    "next-intl": "4.13.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "resend": "^6.14.0",
+    "tailwind-merge": "3.6.0",
+    "tailwindcss": "4.3.1",
+    "zod": "4.4.3"
   },
   "devDependencies": {
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "eslint": "latest",
-    "eslint-config-next": "latest",
-    "typescript": "latest"
+    "@types/node": "26.0.0",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.9",
+    "prisma": "^6.19.0",
+    "typescript": "6.0.3"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
   }
 }

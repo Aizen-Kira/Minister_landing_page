@@ -9,3 +9,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .DS_Store
+
+# Temporary logs and process IDs
+*.log
+*.pid
+*.jobid
+*.err.log
+*.out.log
+.neon
+
