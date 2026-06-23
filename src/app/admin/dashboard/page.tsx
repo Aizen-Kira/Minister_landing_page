@@ -1,35 +1,69 @@
 import { requireAdmin } from '@/lib/auth';
-import { listAppointments } from '@/lib/db';
+import { getPaginatedAppointments } from '@/lib/db';
+import { prisma } from '@/lib/prisma';
 import { DashboardTable } from './DashboardTable';
 import { AdminHeader } from '@/components/layout/AdminHeader';
 import { Calendar, Clock, CheckCircle, XCircle } from 'lucide-react';
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({
+  searchParams
+}: {
+  searchParams: Promise<{ query?: string; status?: string; sort?: string; page?: string }>
+}) {
   await requireAdmin();
-  const appointments = await listAppointments();
+
+  const params = await searchParams;
+  const currentQuery = params.query || '';
+  const currentStatus = params.status || 'All';
+  const currentSort = params.sort || 'newest';
+  const currentPage = parseInt(params.page || '1', 10);
+  const perPage = 10;
+
+  // Run all counts and paginated queries in parallel at database level
+  const [
+    totalAppointmentsCount,
+    totalCount,
+    pendingCount,
+    confirmedCount,
+    rejectedCount,
+    paginatedData
+  ] = await Promise.all([
+    prisma.appointment.count(),
+    prisma.appointment.count(),
+    prisma.appointment.count({ where: { status: 'Pending' } }),
+    prisma.appointment.count({ where: { status: 'Confirmed' } }),
+    prisma.appointment.count({ where: { status: 'Not Confirmed' } }),
+    getPaginatedAppointments({
+      query: currentQuery,
+      status: currentStatus,
+      sort: currentSort,
+      page: currentPage,
+      perPage
+    })
+  ]);
 
   const metrics = [
     {
       label: 'Total Appointments',
-      value: appointments.length,
+      value: totalCount,
       icon: Calendar,
       colorClass: 'text-white border-l-white/20 bg-neutral-900',
     },
     {
       label: 'Pending Appointments',
-      value: appointments.filter((item) => item.status === 'Pending').length,
+      value: pendingCount,
       icon: Clock,
       colorClass: 'text-accent border-l-accent bg-neutral-900',
     },
     {
       label: 'Confirmed Appointments',
-      value: appointments.filter((item) => item.status === 'Confirmed').length,
+      value: confirmedCount,
       icon: CheckCircle,
       colorClass: 'text-success border-l-success bg-neutral-900',
     },
     {
       label: 'Not Confirmed Appointments',
-      value: appointments.filter((item) => item.status === 'Not Confirmed').length,
+      value: rejectedCount,
       icon: XCircle,
       colorClass: 'text-danger border-l-danger bg-neutral-900',
     }
@@ -65,9 +99,18 @@ export default async function AdminDashboardPage() {
 
         {/* Dashboard Table */}
         <div className="mt-8">
-          <DashboardTable appointments={appointments} />
+          <DashboardTable 
+            appointments={paginatedData.appointments} 
+            total={paginatedData.total}
+            currentQuery={currentQuery}
+            currentStatus={currentStatus}
+            currentSort={currentSort}
+            currentPage={currentPage}
+            totalAppointmentsCount={totalAppointmentsCount}
+          />
         </div>
       </main>
     </div>
   );
 }
+

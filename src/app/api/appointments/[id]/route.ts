@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { requireAdminApi } from '@/lib/auth';
 import { getAppointment, updateAppointment } from '@/lib/db';
 import { confirmationEmail, rejectionEmail, sendEmail } from '@/lib/email';
@@ -29,20 +29,27 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     const appointment = await updateAppointment(decodeURIComponent(id), parsed.data, session.email);
     if (!appointment) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
-    try {
-      if (appointment.status === 'Confirmed') {
-        const pass = await generateAppointmentPass(appointment);
-        await sendEmail({
-          ...confirmationEmail(appointment),
-          attachments: [{ filename: `${appointment.appointmentId}-pass.pdf`, content: pass }]
+    // Defer CPU-bound PDF pass generation and network-bound email delivery to the background
+    after(async () => {
+      try {
+        if (appointment.status === 'Confirmed') {
+          const pass = await generateAppointmentPass(appointment);
+          await sendEmail({
+            ...confirmationEmail(appointment),
+            attachments: [{ filename: `${appointment.appointmentId}-pass.pdf`, content: pass }]
+          });
+        } else {
+          await sendEmail(rejectionEmail(appointment));
+        }
+      } catch (emailError) {
+        console.error('[appointments:update:email]', emailError);
+        logEvent('appointment.email_failed', { 
+          appointmentId: appointment.appointmentId, 
+          type: appointment.status === 'Confirmed' ? 'confirmation' : 'rejection' 
         });
-      } else {
-        await sendEmail(rejectionEmail(appointment));
       }
-    } catch (emailError) {
-      console.error('[appointments:update:email]', emailError);
-      logEvent('appointment.email_failed', { appointmentId: appointment.appointmentId, type: appointment.status === 'Confirmed' ? 'confirmation' : 'rejection' });
-    }
+    });
+
     logEvent('appointment.updated', { appointmentId: appointment.appointmentId, status: appointment.status, actor: session.email });
     return NextResponse.json({ appointment });
   } catch (error) {

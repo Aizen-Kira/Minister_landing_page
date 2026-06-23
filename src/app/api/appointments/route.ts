@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { generateAppointmentId } from '@/lib/appointment-id';
 import { requireAdminApi } from '@/lib/auth';
 import { createAppointment, listAppointments } from '@/lib/db';
@@ -24,12 +24,17 @@ export async function POST(request: NextRequest) {
       ...parsed.data,
       status: 'Pending'
     });
-    try {
-      await sendEmail(acknowledgementEmail(appointment));
-    } catch (emailError) {
-      console.error('[appointments:create:email]', emailError);
-      logEvent('appointment.email_failed', { appointmentId: appointment.appointmentId, type: 'acknowledgement' });
-    }
+
+    // Run email dispatching in the background, resolving response immediately
+    after(async () => {
+      try {
+        await sendEmail(acknowledgementEmail(appointment));
+      } catch (emailError) {
+        console.error('[appointments:create:email]', emailError);
+        logEvent('appointment.email_failed', { appointmentId: appointment.appointmentId, type: 'acknowledgement' });
+      }
+    });
+
     logEvent('appointment.created', { appointmentId: appointment.appointmentId, email: appointment.email });
     return NextResponse.json({ appointment }, { status: 201 });
   } catch (error) {

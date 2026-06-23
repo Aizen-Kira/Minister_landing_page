@@ -43,6 +43,58 @@ function toAuditLog(row: AuditLogRow): AuditLog {
   };
 }
 
+export async function getPaginatedAppointments(params: {
+  query?: string;
+  status?: string;
+  sort?: string;
+  page?: number;
+  perPage?: number;
+}) {
+  const page = params.page || 1;
+  const perPage = params.perPage || 10;
+  const offset = (page - 1) * perPage;
+
+  // Build dynamic where filter
+  const where: Prisma.AppointmentWhereInput = {};
+  
+  if (params.status && params.status !== 'All') {
+    where.status = params.status;
+  }
+
+  if (params.query) {
+    const q = params.query.trim();
+    where.OR = [
+      { appointmentId: { contains: q, mode: 'insensitive' } },
+      { name: { contains: q, mode: 'insensitive' } },
+      { mobile: { contains: q, mode: 'insensitive' } },
+      { email: { contains: q, mode: 'insensitive' } }
+    ];
+  }
+
+  // Build dynamic sort ordering
+  let orderBy: Prisma.AppointmentOrderByWithRelationInput = { createdAt: 'desc' };
+  if (params.sort === 'date') {
+    orderBy = { requestedDate: 'asc' };
+  } else if (params.sort === 'name') {
+    orderBy = { name: 'asc' };
+  }
+
+  const [total, rows] = await Promise.all([
+    prisma.appointment.count({ where }),
+    prisma.appointment.findMany({
+      where,
+      orderBy,
+      skip: offset,
+      take: perPage
+    })
+  ]);
+
+  return {
+    total,
+    appointments: rows.map(toAppointment)
+  };
+}
+
 export async function listAppointments() {
   const rows = await prisma.appointment.findMany({ orderBy: { createdAt: 'desc' } });
   return rows.map(toAppointment);

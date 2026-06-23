@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect, useCallback } from 'react';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import type { Appointment, AppointmentStatus } from '@/types/appointment';
 import { Search, Inbox, Eye, CalendarOff } from 'lucide-react';
@@ -19,32 +20,85 @@ function StatusBadge({ status }: { status: Appointment['status'] }) {
   );
 }
 
-export function DashboardTable({ appointments }: { appointments: Appointment[] }) {
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState<'All' | AppointmentStatus>('All');
-  const [sort, setSort] = useState<'newest' | 'date' | 'name'>('newest');
-  const [page, setPage] = useState(1);
+export function DashboardTable({ 
+  appointments, 
+  total,
+  currentQuery,
+  currentStatus,
+  currentSort,
+  currentPage,
+  totalAppointmentsCount
+}: { 
+  appointments: Appointment[]; 
+  total: number;
+  currentQuery: string;
+  currentStatus: string;
+  currentSort: string;
+  currentPage: number;
+  totalAppointmentsCount: number;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const [searchVal, setSearchVal] = useState(currentQuery);
+
   const perPage = 10;
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
 
-  const rows = useMemo(() => {
-    const filtered = appointments.filter((item) => {
-      const haystack = `${item.appointmentId} ${item.name} ${item.mobile} ${item.email}`.toLowerCase();
-      return haystack.includes(query.toLowerCase()) && (status === 'All' || item.status === status);
-    });
-    filtered.sort((a, b) => {
-      if (sort === 'date') return a.requestedDate.localeCompare(b.requestedDate);
-      if (sort === 'name') return a.name.localeCompare(b.name);
-      return b.createdAt.localeCompare(a.createdAt);
-    });
-    return filtered;
-  }, [appointments, query, sort, status]);
+  const updateParams = useCallback((newParams: { query?: string; status?: string; sort?: string; page?: number }) => {
+    const params = new URLSearchParams(searchParams.toString());
+    
+    if (newParams.query !== undefined) {
+      if (newParams.query) {
+        params.set('query', newParams.query);
+      } else {
+        params.delete('query');
+      }
+      params.set('page', '1'); // reset page on search change
+    }
+    
+    if (newParams.status !== undefined) {
+      if (newParams.status !== 'All') {
+        params.set('status', newParams.status);
+      } else {
+        params.delete('status');
+      }
+      params.set('page', '1'); // reset page on filter change
+    }
+    
+    if (newParams.sort !== undefined) {
+      params.set('sort', newParams.sort);
+      params.set('page', '1'); // reset page on sort change
+    }
+    
+    if (newParams.page !== undefined) {
+      params.set('page', String(newParams.page));
+    }
 
-  const totalPages = Math.max(1, Math.ceil(rows.length / perPage));
-  const pageRows = rows.slice((page - 1) * perPage, page * perPage);
+    router.push(`${pathname}?${params.toString()}`);
+  }, [searchParams, router, pathname]);
+
+  // Debounced search sync
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (searchVal !== currentQuery) {
+        updateParams({ query: searchVal });
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchVal, currentQuery, updateParams]);
+
+  // Keep searchVal in sync when query param is cleared/changed externally
+  const [prevQuery, setPrevQuery] = useState(currentQuery);
+  if (currentQuery !== prevQuery) {
+    setPrevQuery(currentQuery);
+    setSearchVal(currentQuery);
+  }
 
   const inputClass = 'min-h-11 rounded-md border border-white/10 bg-neutral-800 px-3 text-sm text-white outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15';
 
-  if (appointments.length === 0) {
+  if (totalAppointmentsCount === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-neutral-900 px-6 py-16 text-center shadow-minister">
         <CalendarOff size={48} className="text-accent opacity-80" />
@@ -62,16 +116,16 @@ export function DashboardTable({ appointments }: { appointments: Appointment[] }
       <div className="grid gap-3 md:grid-cols-3">
         <div className="relative">
           <input 
-            value={query} 
-            onChange={(event) => { setQuery(event.target.value); setPage(1); }} 
+            value={searchVal} 
+            onChange={(event) => setSearchVal(event.target.value)} 
             placeholder="Search name, mobile, ID..." 
             className={`${inputClass} w-full pl-9`} 
           />
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
         </div>
         <select 
-          value={status} 
-          onChange={(event) => { setStatus(event.target.value as 'All' | AppointmentStatus); setPage(1); }} 
+          value={currentStatus} 
+          onChange={(event) => updateParams({ status: event.target.value })} 
           className={inputClass}
         >
           <option value="All">All Statuses</option>
@@ -80,8 +134,8 @@ export function DashboardTable({ appointments }: { appointments: Appointment[] }
           <option value="Not Confirmed">Not Confirmed</option>
         </select>
         <select 
-          value={sort} 
-          onChange={(event) => setSort(event.target.value as 'newest' | 'date' | 'name')} 
+          value={currentSort} 
+          onChange={(event) => updateParams({ sort: event.target.value })} 
           className={inputClass}
         >
           <option value="newest">Sort: Newest</option>
@@ -101,7 +155,7 @@ export function DashboardTable({ appointments }: { appointments: Appointment[] }
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
-            {pageRows.length === 0 ? (
+            {appointments.length === 0 ? (
               <tr>
                 <td colSpan={9} className="py-16 text-center">
                   <div className="flex flex-col items-center justify-center">
@@ -112,7 +166,7 @@ export function DashboardTable({ appointments }: { appointments: Appointment[] }
                 </td>
               </tr>
             ) : (
-              pageRows.map((item) => (
+              appointments.map((item) => (
                 <tr key={item.appointmentId} className="transition hover:bg-white/[0.02]">
                   <td className="px-4 py-4 font-bold text-accent">{item.appointmentId}</td>
                   <td className="px-4 py-4 font-semibold">{item.name}</td>
@@ -140,19 +194,19 @@ export function DashboardTable({ appointments }: { appointments: Appointment[] }
 
       {/* Pagination Bar */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p className="text-white/60">Page {page} of {totalPages} ({rows.length} total items)</p>
+        <p className="text-white/60">Page {currentPage} of {totalPages} ({total} total items)</p>
         <div className="flex gap-2">
           <button 
             className="min-h-10 rounded-md bg-white/5 px-4 font-bold text-white transition hover:bg-white/10 disabled:pointer-events-none disabled:opacity-40" 
-            disabled={page === 1} 
-            onClick={() => setPage((value) => value - 1)}
+            disabled={currentPage === 1} 
+            onClick={() => updateParams({ page: currentPage - 1 })}
           >
             Previous
           </button>
           <button 
             className="min-h-10 rounded-md bg-white/5 px-4 font-bold text-white transition hover:bg-white/10 disabled:pointer-events-none disabled:opacity-40" 
-            disabled={page === totalPages} 
-            onClick={() => setPage((value) => value + 1)}
+            disabled={currentPage === totalPages} 
+            onClick={() => updateParams({ page: currentPage + 1 })}
           >
             Next
           </button>
